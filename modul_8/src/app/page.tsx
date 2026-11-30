@@ -1,39 +1,58 @@
 import Link from "next/link";
+import { PageTransition } from "@/components/page-transition";
 
 export default function HomePage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
-      <section className="w-full max-w-xl rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-        <h1 className="mb-3 text-2xl font-bold text-blue-600">
-          {process.env.APP_NAME || "Sistem Akademik Mahasiswa"}
-        </h1>
-        <p className="mb-8 leading-relaxed text-slate-600">
-          Modul 8: Pengenalan Next.js 16, Koneksi Database MySQL Laragon,
-          Implementasi Login, Session Cookie, serta Proteksi Halaman dengan
-          proxy.ts.
-        </p>
+    <PageTransition>
+      <main className="simple-shell">
+        <div className="simple-wrap">
+          <header className="simple-header">
+            <Link
+              href="/"
+              transitionTypes={["nav-back"]}
+              className="simple-brand"
+              aria-label="Beranda portal akademik"
+            >
+              <span className="simple-brand-icon">A</span>
+              <span>Portal Akademik</span>
+            </Link>
+          </header>
 
-        <div className="flex flex-wrap justify-center gap-3">
-          <Link
-            href="/register"
-            className="rounded-lg bg-emerald-600 px-5 py-2.5 font-semibold text-white hover:bg-emerald-700"
-          >
-            Registrasi Akun
-          </Link>
-          <Link
-            href="/login"
-            className="rounded-lg bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700"
-          >
-            Login Sistem
-          </Link>
-          <Link
-            href="/dashboard"
-            className="rounded-lg bg-slate-800 px-5 py-2.5 font-semibold text-white hover:bg-slate-900"
-          >
-            Akses Dashboard
-          </Link>
+          <section className="glass-surface simple-card simple-home">
+            <p className="simple-kicker">PORTAL MAHASISWA · MODUL 08</p>
+            <h1 className="simple-heading">
+              {process.env.APP_NAME || "Portal Akademik"}
+            </h1>
+            <p className="simple-description">
+              Daftar atau masuk untuk melihat dashboard akademikmu.
+            </p>
+            <nav className="simple-actions" aria-label="Pilihan akses portal">
+              <Link
+                href="/register"
+                transitionTypes={["nav-forward"]}
+                className="simple-action"
+              >
+                Registrasi Akun <span>→</span>
+              </Link>
+              <Link
+                href="/login"
+                transitionTypes={["nav-forward"]}
+                className="simple-action"
+              >
+                Login Sistem <span>→</span>
+              </Link>
+              <Link
+                href="/dashboard"
+                transitionTypes={["nav-forward"]}
+                className="simple-action"
+              >
+                Akses Dashboard <span>→</span>
+              </Link>
+            </nav>
+          </section>
+          <p className="simple-caption">PORTAL AKADEMIK MAHASISWA</p>
         </div>
-      </section>
-    </main>
+      </main>
+    </PageTransition>
   );
 }

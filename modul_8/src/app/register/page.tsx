@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { registerAction } from "@/actions/auth";
+import { PageTransition } from "@/components/page-transition";
 
 export default function RegisterPage() {
   const [state, formAction, isPending] = useActionState(
@@ -11,96 +12,104 @@ export default function RegisterPage() {
   );
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8 shadow-md">
-        <h1 className="mb-2 text-2xl font-bold text-slate-800">
-          Registrasi Akun
-        </h1>
-        <p className="mb-6 text-sm text-slate-500">
-          Simpan akun baru ke MySQL Laragon.
-        </p>
+    <PageTransition>
+      <main className="simple-shell">
+        <div className="simple-wrap">
+          <header className="simple-header">
+            <Link href="/" transitionTypes={["nav-back"]} className="simple-brand">
+              <span className="simple-brand-icon">A</span>
+              <span>Portal Akademik</span>
+            </Link>
+            <Link href="/" transitionTypes={["nav-back"]} className="simple-text-link">
+              Beranda
+            </Link>
+          </header>
 
-        {state?.error && (
-          <div
-            role="alert"
-            className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-600"
-          >
-            {state.error}
-          </div>
-        )}
+          <section className="glass-surface simple-card simple-auth">
+            <p className="simple-kicker">AKUN MAHASISWA</p>
+            <h1 className="simple-heading">Registrasi Akun</h1>
+            <p className="simple-description">
+              Isi data berikut untuk membuat akun.
+            </p>
 
-        <form action={formAction} className="space-y-4">
-          <div>
-            <label
-              htmlFor="name"
-              className="mb-1 block text-sm font-semibold text-slate-700"
-            >
-              Nama Lengkap
-            </label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              required
-              placeholder="Nama mahasiswa"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-800"
-            />
-          </div>
+            {state?.error && (
+              <div role="alert" className="form-error">
+                {state.error}
+              </div>
+            )}
 
-          <div>
-            <label
-              htmlFor="email"
-              className="mb-1 block text-sm font-semibold text-slate-700"
-            >
-              Alamat Email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              placeholder="mahasiswa@itg.ac.id"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-800"
-            />
-          </div>
+            <form action={formAction} className="simple-form">
+              <div className="simple-field">
+                <label htmlFor="name">Nama Lengkap</label>
+                <input
+                  className="simple-input"
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  autoComplete="name"
+                  placeholder="Nama mahasiswa"
+                />
+              </div>
+              <div className="simple-field">
+                <label htmlFor="nim">NIM</label>
+                <input
+                  className="simple-input"
+                  id="nim"
+                  name="nim"
+                  type="text"
+                  required
+                  autoComplete="off"
+                  placeholder="Nomor Induk Mahasiswa"
+                />
+              </div>
+              <div className="simple-field">
+                <label htmlFor="email">Alamat Email</label>
+                <input
+                  className="simple-input"
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  placeholder="nama@email.com"
+                />
+              </div>
+              <div className="simple-field">
+                <label htmlFor="password">Password (minimal 6 karakter)</label>
+                <input
+                  className="simple-input"
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  minLength={6}
+                  autoComplete="new-password"
+                  placeholder="Buat password"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={isPending}
+                className="simple-submit"
+              >
+                {isPending ? "Menyimpan..." : "Daftar Sekarang"}
+              </button>
+            </form>
 
-          <div>
-            <label
-              htmlFor="password"
-              className="mb-1 block text-sm font-semibold text-slate-700"
-            >
-              Password (Min. 6 Karakter)
-            </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              required
-              minLength={6}
-              placeholder="••••••••"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-800"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={isPending}
-            className="w-full cursor-pointer rounded-lg bg-emerald-600 py-2.5 font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-70"
-          >
-            {isPending ? "Menyimpan..." : "Daftar Sekarang"}
-          </button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-slate-600">
-          Sudah punya akun?{" "}
-          <Link
-            href="/login"
-            className="font-semibold text-blue-600 hover:underline"
-          >
-            Login di sini
-          </Link>
-        </p>
-      </div>
-    </main>
+            <p className="simple-switch">
+              Sudah punya akun?{" "}
+              <Link
+                href="/login"
+                transitionTypes={["nav-back"]}
+                className="simple-text-link"
+              >
+                Login
+              </Link>
+            </p>
+          </section>
+        </div>
+      </main>
+    </PageTransition>
   );
 }

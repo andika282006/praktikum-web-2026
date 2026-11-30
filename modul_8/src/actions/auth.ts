@@ -14,14 +14,17 @@ export async function registerAction(
   formData: FormData,
 ): Promise<ActionState | undefined> {
   const nameValue = formData.get("name");
+  const nimValue = formData.get("nim");
   const emailValue = formData.get("email");
   const passwordValue = formData.get("password");
 
   if (
     typeof nameValue !== "string" ||
+    typeof nimValue !== "string" ||
     typeof emailValue !== "string" ||
     typeof passwordValue !== "string" ||
     !nameValue.trim() ||
+    !nimValue.trim() ||
     !emailValue.trim() ||
     !passwordValue
   ) {
@@ -29,6 +32,7 @@ export async function registerAction(
   }
 
   const name = nameValue.trim();
+  const nim = nimValue.trim();
   const email = emailValue.trim().toLowerCase();
   const password = passwordValue;
 
@@ -43,6 +47,7 @@ export async function registerAction(
 
   const hashedPassword = await bcrypt.hash(password, 10);
   await prisma.orm.User.create({
+    nim,
     name,
     email,
     password: hashedPassword,
@@ -85,6 +90,7 @@ export async function loginAction(
   const sessionPayload = JSON.stringify({
     id: user.id,
     name: user.name ?? "Mahasiswa",
+    nim: user.nim,
     email: user.email,
     role: user.role,
     loginAt: new Date().toISOString(),

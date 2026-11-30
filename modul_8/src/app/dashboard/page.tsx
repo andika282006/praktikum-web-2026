@@ -1,6 +1,10 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { logoutAction } from "@/actions/auth";
+import { PageTransition } from "@/components/page-transition";
+
+export const instant = false;
 
 type DashboardSession = {
   id: number;
@@ -55,49 +59,68 @@ export default async function DashboardPage() {
   });
 
   return (
-    <main className="min-h-screen bg-slate-50 p-6">
-      <div className="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-        <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-6">
-          <div>
-            <span className="mb-2 inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">
-              HALAMAN TERPROTEKSI (MYSQL LARAGON SESSION)
-            </span>
-            <h1 className="text-2xl font-bold text-slate-800">
-              Selamat Datang, {sessionValue.name}
-            </h1>
-          </div>
-
-          <form action={logoutAction}>
-            <button
-              type="submit"
-              className="cursor-pointer rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"
+    <PageTransition>
+      <main className="simple-shell">
+        <div className="simple-wrap simple-dashboard-wrap">
+          <header className="glass-surface simple-header simple-header-panel">
+            <Link
+              href="/"
+              transitionTypes={["nav-back"]}
+              className="simple-brand"
             >
-              Keluar (Logout)
-            </button>
-          </form>
-        </div>
+              <span className="simple-brand-icon">A</span>
+              <span>Portal Akademik</span>
+            </Link>
+            <div className="simple-controls">
+              <Link
+                href="/dashboard/profile"
+                transitionTypes={["nav-forward"]}
+                className="simple-text-link"
+              >
+                Profil
+              </Link>
+              <form action={logoutAction}>
+                <button type="submit" className="simple-small-button">
+                  Keluar
+                </button>
+              </form>
+            </div>
+          </header>
 
-        <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700">
-          <h2 className="mb-3 text-base font-bold text-slate-800">
-            Informasi Sesi Aktif:
-          </h2>
-          <p>
-            <strong>ID Pengguna (MySQL):</strong> #{sessionValue.id}
-          </p>
-          <p>
-            <strong>Nama Lengkap:</strong> {sessionValue.name}
-          </p>
-          <p>
-            <strong>Email Terdaftar:</strong> {sessionValue.email}
-          </p>
-          <p>
-            <strong>Hak Akses:</strong> {sessionValue.role}
-          </p>
-          <p>
-            <strong>Waktu Login:</strong> {loginTime}
-          </p>
+          <section className="glass-surface simple-card simple-dashboard-card">
+            <p className="simple-kicker">DASHBOARD</p>
+            <h1 className="simple-heading">
+              Selamat datang, {sessionValue.name}
+            </h1>
+            <p className="simple-description">
+              Informasi akun dan sesi aktifmu.
+            </p>
+
+            <div className="simple-info-list">
+              <div className="simple-info-row">
+                <span>ID Pengguna</span>
+                <strong>#{sessionValue.id}</strong>
+              </div>
+              <div className="simple-info-row">
+                <span>Nama Lengkap</span>
+                <strong>{sessionValue.name}</strong>
+              </div>
+              <div className="simple-info-row">
+                <span>Email</span>
+                <strong>{sessionValue.email}</strong>
+              </div>
+              <div className="simple-info-row">
+                <span>Hak Akses</span>
+                <strong>{sessionValue.role}</strong>
+              </div>
+              <div className="simple-info-row">
+                <span>Waktu Login</span>
+                <strong>{loginTime}</strong>
+              </div>
+            </div>
+          </section>
         </div>
-      </div>
-    </main>
+      </main>
+    </PageTransition>
   );
 }

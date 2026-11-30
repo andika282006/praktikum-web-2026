@@ -15,10 +15,11 @@ datasource db {
 }
 
 model user {
-  id        Int @id     @default(autoincrement())
+  id        Int      @id @default(autoincrement())
+  nim       String?
   name      String?
-  email     String      @uniquq
+  email     String   @unique
   password  String?
-  role      String      @default("mahasiswa")
-  createdAt DateTime    @default(now())
+  role      String   @default("mahasiswa")
+  createdAt DateTime @default(now())
 }
